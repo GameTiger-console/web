@@ -584,6 +584,24 @@ pre code {
 }
 
 /* Path cards */
+.start-menu-preview {
+  width: min(100%, 400px);
+  margin: 0 auto 1.75rem;
+  padding: 0.45rem;
+  background: var(--bar);
+  border: 2px solid var(--outline);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--outline);
+}
+
+.start-menu-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: var(--radius-sm);
+}
+
 .path-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
