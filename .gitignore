@@ -1,0 +1,9 @@
+# Zola build output
+/public/
+
+# Local firmware / emulator capture caches
+/.cache/
+/scripts/__pycache__/
+/scripts/**/__pycache__/
+*.pyc
+.DS_Store

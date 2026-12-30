@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block body_class %}page-home{% endblock body_class %}
+
+{% block content %}
+<main id="main-content">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Open source handheld console
+        </div>
+        <img class="hero-wordmark" src="{{ get_url(path='img/brand/gametiger.png') }}" alt="" width="320">
+        <h1>A little console you can make your own.</h1>
+        <p class="hero-lead">
+          Play the games that come with it. Add Game Boy and NES games from a microSD card.
+          Write a Python game, or build an app of your own.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#what-you-can-do">
+            See what it can do ↓
+          </a>
+          <a class="btn btn-secondary" href="{{ get_url(path='@/getting-started/_index.md') }}">
+            Set up your console
+          </a>
+        </div>
+        <p class="hero-note">The V3 board is built and tested. An RP2350 V4 board is in development.</p>
+      </div>
+
+      <div class="hero-showcase">
+        <figure class="hero-device">
+          <img src="{{ get_url(path='img/photos/console-menu.jpg') }}" alt="GameTiger V3 handheld board showing its Game Boy app" width="960" height="1180" fetchpriority="high">
+          <figcaption><strong>GameTiger V3</strong><span>Built and tested hardware · 320 × 240 IPS display</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="start-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Pick a starting point</span>
+        <h2 id="start-heading">Where would you like to start?</h2>
+      </div>
+      <div class="path-grid path-grid-three">
+        <a class="path-card" href="{{ get_url(path='@/getting-started/firmware.md') }}">
+          <span class="path-tag">Play</span><h3>Set up a console</h3>
+          <p>Flash the full firmware, prepare a microSD card, and find your way around.</p>
+          <span class="path-arrow">Get started →</span>
+        </a>
+        <a class="path-card" href="{{ get_url(path='@/python-games/quickstart.md') }}">
+          <span class="path-tag">Create</span><h3>Make a Python game</h3>
+          <p>Write one file, try it in the desktop simulator, and put it on your console.</p>
+          <span class="path-arrow">Write your first game →</span>
+        </a>
+        <a class="path-card" href="{{ get_url(path='@/developers/_index.md') }}">
+          <span class="path-tag">Build</span><h3>Build a native app</h3>
+          <p>Use the C++ SDK to make a <code>.tiger</code> app, then test it in QEMU.</p>
+          <span class="path-arrow">Developer guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apps & Emulators (Visual Icon Grid) -->
+  <section class="section" id="what-you-can-do" aria-labelledby="apps-heading">
+    <div class="container">
+      <div class="section-head section-head-inline">
+        <div>
+          <span class="eyebrow">Apps &amp; emulators</span>
+          <h2 id="apps-heading">What can you do with GameTiger?</h2>
+          <p>The full firmware includes all six apps. Some need your own files on a microSD card; the Python app also has six games ready to play.</p>
+        </div>
+        <a class="section-link" href="{{ get_url(path='@/apps/_index.md') }}">Explore every app →</a>
+      </div>
+
+      <div class="apps-grid">
+        <a class="app-card" style="--accent: #4c66d8;" href="{{ get_url(path='@/apps/python.md') }}">
+          <div class="app-icon-ring">
+            <img src="{{ get_url(path='img/icons/python.png') }}" alt="" width="72" height="72" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3>Python games</h3>
+            <p>Play six included games, then add your own.</p>
+            <span class="app-requirement">Ready with full firmware</span>
+          </div>
+        </a>
+
+        <a class="app-card" style="--accent: #5a9c34;" href="{{ get_url(path='@/apps/gameboy.md') }}">
+          <div class="app-icon-ring">
+            <img src="{{ get_url(path='img/icons/gameboy.png') }}" alt="" width="72" height="72" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3>Game Boy &amp; GBC</h3>
+            <p>Play your own games and keep your saves.</p>
+            <span class="app-requirement">Add your own ROMs</span>
+          </div>
+        </a>
+
+        <a class="app-card" style="--accent: #c0304c;" href="{{ get_url(path='@/apps/nes.md') }}">
+          <div class="app-icon-ring">
+            <img src="{{ get_url(path='img/icons/nes.png') }}" alt="" width="72" height="72" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3>NES</h3>
+            <p>Play with sound and save your progress.</p>
+            <span class="app-requirement">Add your own ROMs</span>
+          </div>
+        </a>
+
+        <a class="app-card" style="--accent: #8a4cd0;" href="{{ get_url(path='@/apps/media.md') }}">
+          <div class="app-icon-ring">
+            <img src="{{ get_url(path='img/icons/media.png') }}" alt="" width="72" height="72" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3>Video player</h3>
+            <p>Watch color video with sound on the handheld.</p>
+            <span class="app-requirement">Convert your own videos</span>
+          </div>
+        </a>
+
+        <a class="app-card" style="--accent: #c83a1c;" href="{{ get_url(path='@/apps/doom.md') }}">
+          <div class="app-icon-ring">
+            <img src="{{ get_url(path='img/icons/doom.png') }}" alt="" width="72" height="72" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3>Doom</h3>
+            <p>Play the classic shareware episode.</p>
+            <span class="app-requirement">Ready with full firmware</span>
+          </div>
+        </a>
+
+        <a class="app-card" style="--accent: #416ba6;" href="{{ get_url(path='@/apps/x86.md') }}">
+          <div class="app-icon-ring">
+            <img src="{{ get_url(path='img/icons/x86.png') }}" alt="" width="72" height="72" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3>PC Emulator</h3>
+            <p>Experiment with DOS, Windows 95, and Linux.</p>
+            <span class="app-requirement">Add your own disk images</span>
+          </div>
+        </a>
+      </div>
+      <p class="section-footnote">The lite firmware loads apps from the card. Commercial games and operating systems are not included.</p>
+    </div>
+  </section>
+
+  <!-- Captures from the QEMU emulator -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head section-head-inline">
+        <div><span class="eyebrow">See it running</span><h2>A few things you can try</h2><p>These captures come from the GameTiger QEMU emulator.</p></div>
+        <a class="section-link" href="{{ get_url(path='@/apps/_index.md') }}">All apps →</a>
+      </div>
+
+      <div class="demo-grid">
+        <a class="demo-tile" href="{{ get_url(path='@/apps/python.md') }}">
+          <img src="{{ get_url(path='demos/python-ninja-frog.gif') }}" alt="Ninja Frog Python game" width="320" height="240" loading="lazy">
+          <div class="demo-caption">
+            <strong>Ninja Frog</strong>
+            <span>Python</span>
+          </div>
+        </a>
+
+        <a class="demo-tile" href="{{ get_url(path='@/apps/gameboy.md') }}">
+          <img src="{{ get_url(path='demos/gameboy-mario.gif') }}" alt="Super Mario Bros. Deluxe gameplay in GameTiger's Game Boy Color emulator" width="320" height="240" loading="lazy">
+          <div class="demo-caption">
+            <strong>Mario</strong>
+            <span>Game Boy Color</span>
+          </div>
+        </a>
+
+        <a class="demo-tile" href="{{ get_url(path='@/apps/doom.md') }}">
+          <img src="{{ get_url(path='demos/doom-gameplay.gif') }}" alt="Doom running on GameTiger" width="320" height="240" loading="lazy">
+          <div class="demo-caption">
+            <strong>Doom</strong>
+            <span>Shareware</span>
+          </div>
+        </a>
+
+        <a class="demo-tile" href="{{ get_url(path='@/apps/x86.md') }}">
+          <img src="{{ get_url(path='demos/windows-95.gif') }}" alt="Windows 95 running in the GameTiger PC emulator" width="320" height="240" loading="lazy">
+          <div class="demo-caption">
+            <strong>Windows 95</strong>
+            <span>PC emulator</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware Gallery -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head-inline">
+        <div><span class="eyebrow">Open hardware</span><h2>You can build the hardware, too.</h2><p>Explore the V3 circuit board, schematics, and case files. V4 is in development.</p></div>
+        <a class="section-link" href="{{ get_url(path='@/hardware/_index.md') }}">Hardware guide →</a>
+      </div>
+
+      <div class="photo-grid">
+        <a class="photo-card" href="{{ get_url(path='@/hardware/overview.md') }}">
+          <img src="{{ get_url(path='img/photos/console-splash.jpg') }}" alt="GameTiger V3 showing its startup screen" loading="lazy">
+          <div class="photo-caption">
+            <strong>The V3 handheld</strong>
+            <span>See the specs →</span>
+          </div>
+        </a>
+        <a class="photo-card" href="{{ get_url(path='@/hardware/pcb.md') }}">
+          <img src="{{ get_url(path='img/photos/pcb-back.jpeg') }}" alt="GameTiger V3 circuit board" loading="lazy">
+          <div class="photo-caption">
+            <strong>The custom PCB</strong>
+            <span>Explore the board →</span>
+          </div>
+        </a>
+        <a class="hardware-info-card" href="{{ get_url(path='@/hardware/case.md') }}">
+          <span class="eyebrow">Make it yours</span>
+          <h3>Build an enclosure</h3>
+          <p>Download the V3 case files for 3D printing or laser cutting.</p>
+          <span class="path-arrow">Get the files →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock content %}

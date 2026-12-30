@@ -1,0 +1,38 @@
+{% set sections = [
+  "getting-started/_index.md",
+  "apps/_index.md",
+  "python-games/_index.md",
+  "hardware/_index.md",
+  "developers/_index.md",
+  "project/_index.md"
+] %}
+<aside class="docs-sidebar" aria-label="Documentation">
+  <button class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar-guides" data-sidebar-toggle>Browse guides <span aria-hidden="true">▾</span></button>
+  <div class="sidebar-filter" data-sidebar-filter-wrap hidden>
+    <label for="guide-filter">Filter guide titles</label>
+    <input id="guide-filter" type="search" placeholder="Try “firmware” or “Python”" autocomplete="off" data-sidebar-filter>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-guides">
+    {% for sec_path in sections %}
+      {% set sec = get_section(path=sec_path) %}
+      <div class="sidebar-group">
+        <a class="sidebar-section{% if current_path == sec.path %} is-active{% endif %}" href="{{ sec.permalink }}"{% if current_path == sec.path %} aria-current="page"{% endif %}>
+          <img class="sidebar-section-icon" src="{{ get_url(path=sec.extra.nav_icon) }}" alt="" width="28" height="28" loading="lazy">
+          <span class="sidebar-section-copy"><strong>{{ sec.title }}</strong><small>{{ sec.extra.sidebar_blurb }}</small></span>
+        </a>
+        {% if sec.pages | length > 0 %}
+        <ul class="sidebar-pages">
+          {% for p in sec.pages %}
+          <li>
+            <a class="sidebar-link{% if current_path == p.path %} is-active{% endif %}" href="{{ p.permalink }}"{% if current_path == p.path %} aria-current="page"{% endif %}>
+              <span class="sidebar-link-number" aria-hidden="true">{{ loop.index }}</span>
+              <span>{{ p.title }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </nav>
+</aside>

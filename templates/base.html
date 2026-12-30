@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }} — Open Source Handheld Console{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GameTiger">
+  <meta property="og:title" content="GameTiger — Open Source Handheld Console">
+  <meta property="og:description" content="{{ config.description }}">
+  <meta property="og:image" content="{{ get_url(path='img/photos/console-menu.jpg') }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="{{ get_url(path='img/brand/tiger.png') }}">
+  <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock body_class %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ config.base_url }}/">
+        <img class="brand-mark" src="{{ get_url(path='img/brand/tiger.png') }}" alt="" width="32" height="32">
+        <span class="brand-name">GameTiger</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary">
+        <a href="{{ get_url(path='@/getting-started/_index.md') }}">Get Started</a>
+        <a href="{{ get_url(path='@/apps/_index.md') }}">Apps</a>
+        <a href="{{ get_url(path='@/python-games/_index.md') }}">Python Games</a>
+        <a href="{{ get_url(path='@/hardware/_index.md') }}">Hardware</a>
+        <a href="{{ get_url(path='@/developers/_index.md') }}">Developers</a>
+        <a href="{{ get_url(path='@/project/_index.md') }}">Project</a>
+        <a class="nav-github" href="{{ config.extra.github_org }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" data-menu-toggle>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile" hidden data-mobile-nav>
+      <a href="{{ get_url(path='@/getting-started/_index.md') }}">Get Started</a>
+      <a href="{{ get_url(path='@/apps/_index.md') }}">Apps &amp; Emulators</a>
+      <a href="{{ get_url(path='@/python-games/_index.md') }}">Python Games</a>
+      <a href="{{ get_url(path='@/hardware/_index.md') }}">Hardware &amp; Case</a>
+      <a href="{{ get_url(path='@/developers/_index.md') }}">Developers</a>
+      <a href="{{ get_url(path='@/project/_index.md') }}">Project</a>
+      <a href="{{ config.extra.github_org }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  {% block content %}{% endblock content %}
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="brand-mark" src="{{ get_url(path='img/brand/tiger.png') }}" alt="" width="28" height="28">
+        <div>
+          <strong>GameTiger Console</strong>
+          <p>Open source handheld console by <a href="{{ config.extra.author_url }}" target="_blank" rel="noopener noreferrer">{{ config.extra.author_name }}</a>. MIT &amp; GPL-2.0 licensed components.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="{{ config.extra.github_org }}" target="_blank" rel="noopener noreferrer">GitHub Org</a>
+        <a href="{{ config.extra.firmware_releases }}" target="_blank" rel="noopener noreferrer">Latest Firmware</a>
+        <a href="{{ get_url(path='@/project/repositories.md') }}">Repositories</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ get_url(path='js/site.js') }}" defer></script>
+</body>
+</html>

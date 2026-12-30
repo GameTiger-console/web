@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{% if section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}{% endblock description %}
+
+{% block content %}
+<div class="docs-layout docs-layout-section container">
+  {% set current_path = section.path %}
+  {% include "partials/sidebar.html" %}
+
+  <main class="docs-main section-landing" id="main-content">
+    <header class="landing-heading">
+      <h1>{{ section.title }}</h1>
+      {% if section.description %}<p>{{ section.description }}</p>{% endif %}
+    </header>
+
+    {% if not section.extra.content_after_cards %}
+    <article class="prose landing-intro">{{ section.content | safe }}</article>
+    {% endif %}
+
+    {% if section.pages | length > 0 %}
+    <h2 class="landing-cards-title">{{ section.extra.cards_heading }}</h2>
+    <div class="section-cards section-cards-visual">
+      {% for page in section.pages %}
+      <a class="section-card" href="{{ page.permalink }}">
+        <span class="section-card-media{% if page.extra.card_kind == 'icon' %} is-icon{% endif %}">
+          <img src="{{ get_url(path=page.extra.card_image) }}" alt="" loading="lazy">
+        </span>
+        <span class="section-card-copy">
+          <strong>{{ page.title }}</strong>
+          {% if page.description %}<span>{{ page.description }}</span>{% endif %}
+          <span class="section-card-link">Open guide →</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if section.extra.content_after_cards %}
+    <article class="prose landing-content">{{ section.content | safe }}</article>
+    {% endif %}
+  </main>
+</div>
+{% endblock content %}

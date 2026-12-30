@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}{% endblock description %}
+
+{% block content %}
+<div class="docs-layout container">
+  {% set current_path = page.path %}
+  {% include "partials/sidebar.html" %}
+
+  <main class="docs-main" id="main-content">
+    <article class="prose">
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}
+      <p class="lead">{{ page.description }}</p>
+      {% endif %}
+      {{ page.content | safe }}
+    </article>
+
+    <nav class="page-pager" aria-label="Page navigation">
+      {% if page.lower %}
+      <a class="pager-link pager-prev" href="{{ page.lower.permalink }}">
+        <span class="pager-label">← Previous</span>
+        <span class="pager-title">{{ page.lower.title }}</span>
+      </a>
+      {% else %}
+      <span></span>
+      {% endif %}
+
+      {% if page.higher %}
+      <a class="pager-link pager-next" href="{{ page.higher.permalink }}">
+        <span class="pager-label">Next →</span>
+        <span class="pager-title">{{ page.higher.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+  </main>
+
+  {% if page.toc | length > 0 %}
+  <aside class="docs-toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ul>
+      {% for h1 in page.toc %}
+      <li>
+        <a href="{{ h1.permalink }}">{{ h1.title }}</a>
+        {% if h1.children | length > 0 %}
+        <ul>
+          {% for h2 in h1.children %}
+          <li><a href="{{ h2.permalink }}">{{ h2.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+</div>
+{% endblock content %}

@@ -1,0 +1,23 @@
+base_url = "https://gametiger.codetiger.in"
+title = "GameTiger"
+description = "An open source handheld console with an RP2040, on a circuit board designed from scratch. Write games in Python, play Game Boy, NES, Doom, videos, and even x86 PCs."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+smart_punctuation = false
+external_links_target_blank = true
+external_links_no_follow = false
+external_links_no_referrer = true
+
+[markdown.highlighting]
+theme = "ayu-dark"
+
+[extra]
+github_org = "https://github.com/GameTiger-console"
+firmware_repo = "https://github.com/GameTiger-console/firmware"
+firmware_releases = "https://github.com/GameTiger-console/firmware/releases/latest"
+author_url = "https://codetiger.in"
+author_name = "CodeTiger"
