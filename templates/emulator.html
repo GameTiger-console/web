@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}GameTiger v3 · Web console{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ get_url(path='console/player.css') }}">
+<main id="main-content" class="console-page">
+  <section aria-label="Console" class="station">
+    <div class="station-head"><h1>GameTiger <small>v3</small></h1><button id="sound">Enable sound</button><button id="restart">Restart</button></div>
+    <div class="pcb" id="pcb">
+      <canvas id="lcd" width="320" height="240" aria-label="GameTiger LCD"></canvas>
+    </div>
+    <p>Arrow keys to move · X for A · Z for B · Enter for Start · Esc for Select</p>
+  </section>
+  <aside id="card"><h2>SD card</h2>
+    <nav aria-label="Card directory"><button id="up">↑ Parent</button> <code id="path">/</code></nav>
+    <ul id="files"></ul>
+    <label class="upload">Drop files here or <span>choose files</span><input id="upload" type="file" multiple disabled></label>
+    <p>Files stay in this browser. Reopen the app on the console to refresh its list.</p>
+    <p><a href="{{ get_url(path='console/NOTICES.txt') }}">Software and artwork credits</a></p>
+    <output id="status" role="status">Starting firmware…</output>
+  </aside>
+</main>
+<script type="module" src="{{ get_url(path='console/player.js') }}"></script>
+{% endblock %}

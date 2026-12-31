@@ -1,0 +1,10 @@
+.console-page{width:100%;max-width:1180px;margin:auto;padding:1.5rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,21rem);gap:2rem}
+.station-head,#card nav{display:flex;align-items:center;gap:.6rem}.station h1{margin:0 auto 0 0;font-size:1.6rem}.station h1 small{font-weight:400}.station p,#card p{font-size:.9rem}
+.pcb{position:relative;width:min(100%,52vh);aspect-ratio:924/1132;background:url(pcb.webp) center/contain no-repeat;margin:1.5rem auto}
+#lcd{position:absolute;width:69.38%;left:12.00%;top:9.78%;aspect-ratio:4/3;background:#12151c;image-rendering:pixelated;box-shadow:0 0 0 1px #25272d}
+.console-page button,.upload{cursor:pointer;color:inherit;background:transparent;border:1px solid #8888;border-radius:.45rem;padding:.45rem .65rem;font:inherit}
+.pcb button{position:absolute;transform:translate(-50%,-50%);border:1px solid transparent;color:white;background:transparent;text-shadow:0 1px 3px #000;min-width:12%;height:9%;padding:0;font-weight:bold;touch-action:none;user-select:none}
+.pcb button.active{background:#ad4524b3}.pcb .small{height:6%;font-size:.68em}
+#card{border-left:1px solid #8885;padding:1rem 1.5rem;min-width:0}#card h2{margin-top:0}#files{list-style:none;padding:0;max-height:48vh;overflow:auto}
+#files li{padding:.4rem 0;border-bottom:1px solid #8884;overflow-wrap:anywhere}#files button{border:0;text-align:left}.upload{display:block;position:relative;padding:1rem;border-style:dashed}.upload span{text-decoration:underline}.upload input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.upload:focus-within{outline:2px solid currentColor}.drag{outline:2px dashed currentColor}
+@media(max-width:750px){.console-page{grid-template-columns:1fr;gap:.5rem;padding:1rem}#card{border-left:0;border-top:1px solid #8885;padding:1rem 0}.pcb{width:min(100%,55vh)}}
